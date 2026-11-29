@@ -48,6 +48,17 @@
       "paramLabel": "TARGET_STEP",
       "paramValue": "Expense Allocations",
       "visible": true
+    },
+    {
+      "isRequired": true,
+      "isCustom": false,
+      "id": {
+        "name": "TargetReportNumber",
+        "serviceName": "ReceiptBatch_gotoUpdateReportStep"
+      },
+      "paramLabel": "TargetReportNumber",
+      "paramValue": "",
+      "visible": true
     }
   ],
   "outputParams": [
@@ -140,6 +151,21 @@
       },
       "paramLabel": "StatusBarMessages",
       "visible": false
+    },
+    {
+      "inTable": false,
+      "newLine": false,
+      "required": false,
+      "custom": false,
+      "validationFunction": "NONE",
+      "fromInput": false,
+      "centred": false,
+      "id": {
+        "name": "OpenedReportNumber",
+        "serviceName": "ReceiptBatch_gotoUpdateReportStep"
+      },
+      "paramLabel": "OpenedReportNumber",
+      "visible": true
     }
   ],
   "fileName": "ReceiptBatch_gotoUpdateReportStep.html",

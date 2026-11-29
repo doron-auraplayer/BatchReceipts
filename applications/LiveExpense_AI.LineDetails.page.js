@@ -729,6 +729,11 @@ function onLoad() {
 /*****************************************/  
   else if (Storage.get("ApproveScannedReceipt") == "true") {
     console.log("Approve Scanned Receipt");
+    // Receipt staging clears employee rows; reload this Oracle line's defaults.
+    if (Storage.get("AttendeesTableExist") === "true") {
+      Storage.clear("ItemizedItem");
+      Services.callSync("iExpense_attendeesEmpTableGetJS", displayReportServiceError('Failed to get attendees list'));
+    }
     populateField("AttendeeNames", Storage.getArray("AttendiesEmpTableEmpName").join(","));
     populateField("GuestNames", Storage.getArray("AttendiesGuestTableName").join(","));
 
@@ -902,6 +907,33 @@ function onClickGuests() {
 }
 
 
+function receiptLineContextKey() {
+  return 'ReceiptLineContext';
+}
+
+function readReceiptLineContext(receiptId, reportId, user) {
+  try {
+    var context = JSON.parse(Storage.get(receiptLineContextKey()));
+    if (context && String(context.receiptId) === String(receiptId) &&
+        context.reportId === reportId && context.user === user) {
+      return context;
+    }
+  } catch (error) { /* Missing or malformed context cannot identify this line. */ }
+  return null;
+}
+
+function captureReceiptLineContext() {
+  var receiptId = Storage.get('receiptbatch_id');
+  if (!receiptId) { return; }
+  var reportId = Storage.get('ReportNumber');
+  var user = Storage.get('LoggedInUsername');
+  var context = readReceiptLineContext(receiptId, reportId, user);
+  Storage.set(receiptLineContextKey(), JSON.stringify({
+    receiptId: receiptId, reportId: reportId, user: user,
+    reportName: (context && context.reportName) || Storage.get('Purpose')
+  }));
+}
+
 function completeReceiptLine(action) {
   if (completeReceiptLine.lineSaveBusy) { return; }
   var pendingKey = receiptLinePendingKey();
@@ -909,14 +941,16 @@ function completeReceiptLine(action) {
   if (!pending) {
     var receiptId = Storage.get('receiptbatch_id');
     if (!receiptId) { continueReceiptLine(action); return; }
+    var context = readReceiptLineContext(receiptId, Storage.get('ReportNumber'), Storage.get('LoggedInUsername'));
     pending = JSON.stringify({receiptId: receiptId, reportId: Storage.get('ReportNumber'),
-      reportName: Storage.get('Purpose'), user: Storage.get('LoggedInUsername'), action: action});
+      reportName: (context && context.reportName) || Storage.get('Purpose'), user: Storage.get('LoggedInUsername'), action: action});
     Storage.set(pendingKey, pending);
   }
   var receipt = JSON.parse(pending);
   // A missing report value can be supplied before retrying the saved update.
   receipt.reportId = receipt.reportId || Storage.get('ReportNumber');
-  receipt.reportName = receipt.reportName || Storage.get('Purpose');
+  var savedContext = readReceiptLineContext(receipt.receiptId, receipt.reportId, receipt.user || Storage.get('LoggedInUsername'));
+  receipt.reportName = receipt.reportName || (savedContext && savedContext.reportName) || Storage.get('Purpose');
   receipt.user = receipt.user || Storage.get('LoggedInUsername');
   Storage.set(pendingKey, JSON.stringify(receipt));
   if (!receipt.reportId || !receipt.reportName || !receipt.user ||
@@ -936,6 +970,9 @@ function completeReceiptLine(action) {
       return;
     }
     Storage.remove(pendingKey);
+    if (readReceiptLineContext(receipt.receiptId, receipt.reportId, receipt.user)) {
+      Storage.remove(receiptLineContextKey());
+    }
     addReceiptbatchSubmitted(receipt.receiptId);
     Storage.remove('receiptbatch_id');
     clearLineDetailsFields();
@@ -973,6 +1010,7 @@ function onSaveLine(forItemization) {
     }
     storeDateFormatted("StartDate", true);
     storeDateFormatted("AccEndDate", true);
+    captureReceiptLineContext();
     completeReceiptLine.lineSaveBusy = true;
     Services.call('iExpense_lineDetailsSet', function () {
       completeReceiptLine.lineSaveBusy = false;
@@ -1015,6 +1053,7 @@ function onNext() {
     Storage.remove("paginationLabel");
     storeDateFormatted("StartDate", true);
     storeDateFormatted("AccEndDate", true);
+    captureReceiptLineContext();
     completeReceiptLine.lineSaveBusy = true;
     Services.call('iExpense_lineDetailsSet', function () {
       completeReceiptLine.lineSaveBusy = false;

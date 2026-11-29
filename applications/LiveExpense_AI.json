@@ -13422,7 +13422,7 @@
           "action": {
             "type": "callFunction",
             "attribute": {
-              "main": "onTableClick"
+              "main": "onReceiptLineTableClick"
             }
           }
         }

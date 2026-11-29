@@ -860,7 +860,7 @@ function onLoad() {
   loadReceiptLineSelectionReceipts(context);
 }
 
-function onTableClick(row, col) {
+function onReceiptLineTableClick(row, col, rowCells)  {
   if (!isReceiptLineSelectionCurrent(receiptLineSelectionGeneration) ||
       (receiptLineSelectionMode !== 'CASH' &&
        receiptLineSelectionMode !== 'CREDIT')) {
@@ -1118,14 +1118,22 @@ function prepareReceiptLineFields(rowIndex, onReady, onFailure) {
 
 function storeReceiptLineFields(values, receipt) {
   // Missing receipt values must not erase the current Oracle line values.
-  ['Justification', 'ExchRate', 'DetailReimbursAmt'].forEach(function (field) {
+  ['ExchRate', 'DetailReimbursAmt'].forEach(function (field) {
     if (values[field] === null || values[field] === undefined || values[field] === '') {
       values[field] = Storage.get(field);
     }
   });
 
   if (values.Justification == null || String(values.Justification).trim() === '') {
-    values.Justification = Storage.get('Purpose');
+    if (Object.prototype.hasOwnProperty.call(receipt, 'reportPurpose')) {
+      // Match automation: blank receipt justification uses this report's purpose.
+      values.Justification = receipt.reportPurpose == null ? '' : receipt.reportPurpose;
+    } else {
+      values.Justification = Storage.get('Justification');
+      if (values.Justification == null || String(values.Justification).trim() === '') {
+        values.Justification = Storage.get('Purpose');
+      }
+    }
   }
 
   RECEIPT_LINE_FIELDS.forEach(function (field) {
@@ -1141,6 +1149,23 @@ function storeReceiptLineFields(values, receipt) {
   Storage.set('origExpenseType', receipt.expenseType);
   Storage.set('Currency', values.ReceiptCurrencyChoice || '');
   Storage.set('receiptbatch_id', receipt.id);
+  // Keep report identity separate from editable justification and later service outputs.
+  var reportName;
+  if (Object.prototype.hasOwnProperty.call(receipt, 'reportPurpose')) {
+    if (receipt.reportPurpose == null) {
+      reportName = '';
+    } else {
+      reportName = receipt.reportPurpose;
+    }
+  } else {
+    reportName = Storage.get('Purpose');
+  }
+  Storage.set('ReceiptLineContext', JSON.stringify({
+    receiptId: String(receipt.id),
+    reportId: String(receipt.reportId || Storage.get('ReportNumber')),
+    user: String(receipt.user || Storage.get('LoggedInUsername')),
+    reportName: reportName
+  }));
 
   // Populate the name arrays before LineDetails reads them with Storage.getArray.
   Storage.deleteAllIndices('AttendiesEmpTableEmpName');
@@ -2274,6 +2299,9 @@ function receiptLineInlineExpenseData(value) {
 function receiptLineInlineReceiptFromRow(row) {
   return {
     id: row.RECEIPT_ID,
+    reportPurpose: row.REPORT_PURPOSE,
+    reportId: row.REPORT_NUMBER,
+    user: row.EBS_USER_NAME,
     expenseType: row.EXPENSE_TYPE,
     amount: row.TOTAL_AMOUNT,
     date: row.RECEIPT_DATE,
@@ -2411,3 +2439,5 @@ function previewReceiptLineFromInline(receipt) {
     setReceiptLineInlineFrameExpanded(true);
   });
 }
+
+

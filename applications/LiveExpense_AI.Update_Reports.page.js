@@ -22,6 +22,11 @@ function updateReport (rowId) {
         if (!reportNumber) { return; }
         var number = normalizeReportNumber(reportNumber);
         var summary = findReportSummary(number);
+        if (summary && Number(summary.FAILED_LINES) > 0 &&
+                Storage.get(reportManualEditKey(number)) === 'true') {
+            allowReportManualEdit(number);
+            return;
+        }
         if (summary && Number(summary.CREATED_LINES) > 0 && !Number(summary.FAILED_LINES) &&
                 receiptRows.length > 0 && receiptRows.every(function (row) {
             return row && normalizeReportNumber(row.RECEIPTBATCH_STATUS) === 'LINE_CREATED';
@@ -499,6 +504,7 @@ function openReceiptReportStep(rowId, number, targetStep, page, onReached) {
     var onError = displayReportServiceError('Failed to open ' + targetStep + '.');
     Storage.set('indexLineToUpdate', rowId);
     Storage.set('TARGET_STEP', targetStep);
+    Storage.set('TargetReportNumber', number);
 
     Services.call('ReceiptBatch_gotoUpdateReportStep', function (response) {
         if (generation !== reportProgressGeneration || !isUpdateReportsPageCurrent() ||
@@ -507,8 +513,12 @@ function openReceiptReportStep(rowId, number, targetStep, page, onReached) {
             isReportPending(number, findReportSummary(number))) { return; }
         var elements = response && response.Response &&
             response.Response.ReceiptBatch_gotoUpdateReportStepElements;
-        if (!elements || elements.NAVIGATION_STATUS !== 'REACHED' ||
-            normalizeReportNumber(elements.WizardTitle) !== normalizeReportNumber('Update Expense Report: ' + targetStep)) {
+        var noLines = elements && targetStep === 'Expense Allocations' &&
+            elements.NAVIGATION_STATUS === 'NO_LINES' &&
+            normalizeReportNumber(elements.WizardTitle) === normalizeReportNumber('Update Expense Report: General Information');
+        if (!elements || normalizeReportNumber(elements.OpenedReportNumber) !== number ||
+            (!noLines && (elements.NAVIGATION_STATUS !== 'REACHED' ||
+            normalizeReportNumber(elements.WizardTitle) !== normalizeReportNumber('Update Expense Report: ' + targetStep)))) {
             onError();
             return;
         }
@@ -518,6 +528,10 @@ function openReceiptReportStep(rowId, number, targetStep, page, onReached) {
         Storage.set('ReportCreationTypeNumber', number);
         Storage.set('updateMode', 'true');
         Storage.set('hasCreditLinesStep', String(elements.hasCreditLinesStep) === 'true' ? 'true' : 'false');
+        if (noLines) {
+            Page.navigate('Report_General.html');
+            return;
+        }
         if (onReached) { onReached(); }
         Page.navigate(page);
     }, onError);

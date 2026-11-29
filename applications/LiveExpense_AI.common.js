@@ -720,7 +720,9 @@ function storeDateFormatted(key, checkExist) {
     if (checkExist && Storage.get(key + "Exist") !== "true") {
         return;
     }
-    Storage.set(key + "Formatted", moment(Fields.get(key), "DD-MMM-YYYY").format(DATE_FORMATS[Storage.get("DateFormat")]));
+    // Use the automated EBS date format when this session has no user preference.
+    var outputFormat = DATE_FORMATS[Storage.get("DateFormat")] || "DD-MMM-YYYY";
+    Storage.set(key + "Formatted", moment(Fields.get(key), "DD-MMM-YYYY").format(outputFormat));
 }
 
 // ---- Itemization configuration ----
@@ -4002,6 +4004,8 @@ function matchAndLoad() {
 }
 
 
+app.isSPA = true;
+app.loginPage = 'Login.html';
 app.isSPA = true;
 app.loginPage = 'Login.html';
 app.isSPA = true;

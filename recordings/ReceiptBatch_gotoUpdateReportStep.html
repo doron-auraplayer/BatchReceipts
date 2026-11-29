@@ -13,228 +13,632 @@
 </thead><tbody>
 <tr>
   <td>input</td>
+  <td></td>
+  <td>TargetReportNumber</td>
+</tr>
+<tr>
+  <td>storeExpression</td>
+  <td>javascript{''}</td>
+  <td>NAVIGATION_STATUS</td>
+</tr>
+<tr>
+  <td>storeExpression</td>
+  <td>javascript{''}</td>
+  <td>OpenedReportNumber</td>
+</tr>
+<tr>
+  <td>input</td>
   <td>0</td>
   <td>indexLineToUpdate</td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>input</td>
   <td>N12</td>
   <td>ExpensesTableUpdateReportPrefix</td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>input</td>
   <td>true</td>
   <td>Credit</td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>input</td>
   <td>Expense Allocations</td>
   <td>TARGET_STEP</td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>//General Information</td>
   <td></td>
   <td></td>
+</tr>
+<tr>
+  <td>storeTitle</td>
+  <td>currentWizardTitle</td>
   <td></td>
-</tr><tr>
+</tr>
+<tr>
+  <td>storeElementPresent</td>
+  <td>xpath=//*[normalize-space(text())='This expense report contains no receipt information.']</td>
+  <td>initialNoReceiptError</td>
+</tr>
+<tr>
+  <td>storeExpression</td>
+  <td>javascript{initialNoReceiptError &amp;&amp; currentWizardTitle == "Update Expense Report: Cash and Other Expenses"}</td>
+  <td>recoverRejectedReport</td>
+</tr>
+<tr>
+  <td>if</td>
+  <td>String(recoverRejectedReport) == "true" &amp;&amp; currentWizardTitle != "Update Expense Report: General Information"</td>
+  <td></td>
+</tr>
+<tr>
   <td>clickAndWait</td>
-  <td>//*[@id='ActiveReportsRN.ActiveReportsTbl']//a[substring(@id, string-length(@id) - string-length(':Update:${indexLineToUpdate}') + 1) = ':Update:${indexLineToUpdate}']/img</td>
+  <td>css=#pbb button[title="Back"]</td>
+  <td></td>
+</tr>
+<tr>
+  <td>storeTitle</td>
+  <td>currentWizardTitle</td>
+  <td></td>
+</tr>
+<tr>
+  <td>endIf</td>
   <td></td>
   <td></td>
-</tr><tr>
+</tr>
+<tr>
+  <td>if</td>
+  <td>String(recoverRejectedReport) == "true" &amp;&amp; currentWizardTitle != "Update Expense Report: General Information"</td>
+  <td></td>
+</tr>
+<tr>
+  <td>clickAndWait</td>
+  <td>css=#pbb button[title="Back"]</td>
+  <td></td>
+</tr>
+<tr>
+  <td>storeTitle</td>
+  <td>currentWizardTitle</td>
+  <td></td>
+</tr>
+<tr>
+  <td>endIf</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>if</td>
+  <td>String(recoverRejectedReport) == "true" &amp;&amp; currentWizardTitle != "Update Expense Report: General Information"</td>
+  <td></td>
+</tr>
+<tr>
+  <td>clickAndWait</td>
+  <td>css=#pbb button[title="Back"]</td>
+  <td></td>
+</tr>
+<tr>
+  <td>storeTitle</td>
+  <td>currentWizardTitle</td>
+  <td></td>
+</tr>
+<tr>
+  <td>endIf</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>if</td>
+  <td>String(recoverRejectedReport) == "true"</td>
+  <td></td>
+</tr>
+<tr>
   <td>waitForTitle</td>
   <td>Update Expense Report: General Information</td>
   <td></td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>assertTitle</td>
   <td>Update Expense Report: General Information</td>
   <td></td>
+</tr>
+<tr>
+  <td>endIf</td>
   <td></td>
-</tr><tr>
+  <td></td>
+</tr>
+<tr>
+  <td>storeElementPresent</td>
+  <td>xpath=//table[contains(@id,'ActiveReportsRN.ActiveReportsTbl:Content')]</td>
+  <td>expensesHomeReady</td>
+</tr>
+<tr>
+  <td>storeElementPresent</td>
+  <td>xpath=//a[@id='OIEHOMEPAGE']</td>
+  <td>expensesHomeTabAvailable</td>
+</tr>
+<tr>
+  <td>if</td>
+  <td>(true) &amp;&amp; (!expensesHomeReady &amp;&amp; expensesHomeTabAvailable)</td>
+  <td></td>
+</tr>
+<tr>
+  <td>clickAndWait</td>
+  <td>xpath=//a[@id='OIEHOMEPAGE']</td>
+  <td></td>
+</tr>
+<tr>
+  <td>endIf</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>storeElementPresent</td>
+  <td>xpath=//table[contains(@id,'ActiveReportsRN.ActiveReportsTbl:Content')]</td>
+  <td>expensesHomeReady</td>
+</tr>
+<tr>
+  <td>if</td>
+  <td>(true) &amp;&amp; (!expensesHomeReady)</td>
+  <td></td>
+</tr>
+<tr>
+  <td>waitForElementPresent</td>
+  <td>xpath=//*[@id='treemenu1']//a[div[normalize-space(.)='iExpenses']]</td>
+  <td></td>
+</tr>
+<tr>
+  <td>endIf</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>storeElementPresent</td>
+  <td>xpath=//*[@id='treemenu1']//a[div[normalize-space(.)='iExpenses']][div/img[@alt='Expand']]</td>
+  <td>iExpensesCollapsed</td>
+</tr>
+<tr>
+  <td>if</td>
+  <td>(true) &amp;&amp; (!expensesHomeReady &amp;&amp; iExpensesCollapsed)</td>
+  <td></td>
+</tr>
+<tr>
+  <td>click</td>
+  <td>xpath=//*[@id='treemenu1']//a[div[normalize-space(.)='iExpenses']][div/img[@alt='Expand']]</td>
+  <td></td>
+</tr>
+<tr>
+  <td>endIf</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>if</td>
+  <td>(true) &amp;&amp; (!expensesHomeReady)</td>
+  <td></td>
+</tr>
+<tr>
+  <td>waitForElementPresent</td>
+  <td>xpath=//table[contains(@id,'ActiveReportsRN.ActiveReportsTbl:Content')] | //*[@id='treemenu1']//a[div[normalize-space(.)='Expenses Home']]</td>
+  <td></td>
+</tr>
+<tr>
+  <td>endIf</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>storeElementPresent</td>
+  <td>xpath=//table[contains(@id,'ActiveReportsRN.ActiveReportsTbl:Content')]</td>
+  <td>expensesHomeReady</td>
+</tr>
+<tr>
+  <td>if</td>
+  <td>(true) &amp;&amp; (!expensesHomeReady)</td>
+  <td></td>
+</tr>
+<tr>
+  <td>clickAndWait</td>
+  <td>xpath=//*[@id='treemenu1']//a[div[normalize-space(.)='Expenses Home']]</td>
+  <td></td>
+</tr>
+<tr>
+  <td>endIf</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>if</td>
+  <td>(true) &amp;&amp; (true)</td>
+  <td></td>
+</tr>
+<tr>
+  <td>waitForElementPresent</td>
+  <td>xpath=//table[contains(@id,'ActiveReportsRN.ActiveReportsTbl:Content')]</td>
+  <td></td>
+</tr>
+<tr>
+  <td>endIf</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>storeElementPresent</td>
+  <td>xpath=//table[contains(@id,'ActiveReportsRN.ActiveReportsTbl:Content')]/tbody/tr[td[1][normalize-space(.)='${TargetReportNumber}']]</td>
+  <td>reportExists</td>
+</tr>
+<tr>
+  <td>storeElementPresent</td>
+  <td>xpath=//a[contains(@id, 'QBE_COLLAPSED:ActiveReportsRN.ActiveReportsTbl')]/img</td>
+  <td>reportSearchCollapsed</td>
+</tr>
+<tr>
+  <td>if</td>
+  <td>(true) &amp;&amp; (!reportExists &amp;&amp; reportSearchCollapsed)</td>
+  <td></td>
+</tr>
+<tr>
+  <td>clickAndWait</td>
+  <td>xpath=//a[contains(@id, 'QBE_COLLAPSED:ActiveReportsRN.ActiveReportsTbl')]/img</td>
+  <td></td>
+</tr>
+<tr>
+  <td>endIf</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>if</td>
+  <td>(true) &amp;&amp; (!reportExists)</td>
+  <td></td>
+</tr>
+<tr>
+  <td>type</td>
+  <td>id=qbe:ActiveReportsRN.ActiveReportsTbl:ReportNumber</td>
+  <td>${TargetReportNumber}</td>
+</tr>
+<tr>
+  <td>sendKeys</td>
+  <td>id=qbe:ActiveReportsRN.ActiveReportsTbl:ReportNumber</td>
+  <td>${KEY_ENTER}</td>
+</tr>
+<tr>
+  <td>endIf</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>if</td>
+  <td>(true) &amp;&amp; (true)</td>
+  <td></td>
+</tr>
+<tr>
+  <td>waitForElementPresent</td>
+  <td>xpath=//table[contains(@id,'ActiveReportsRN.ActiveReportsTbl:Content')]/tbody/tr[td[1][normalize-space(.)='${TargetReportNumber}']]</td>
+  <td></td>
+</tr>
+<tr>
+  <td>clickAndWait</td>
+  <td>//table[contains(@id,'ActiveReportsRN.ActiveReportsTbl:Content')]/tbody/tr[td[1][normalize-space(.)='${TargetReportNumber}']]//a[contains(@id,'Update')]/img</td>
+  <td></td>
+</tr>
+<tr>
+  <td>waitForTitle</td>
+  <td>Update Expense Report: General Information</td>
+  <td></td>
+</tr>
+<tr>
+  <td>assertTitle</td>
+  <td>Update Expense Report: General Information</td>
+  <td></td>
+</tr>
+<tr>
+  <td>storeExpression</td>
+  <td>${TargetReportNumber}</td>
+  <td>OpenedReportNumber</td>
+</tr>
+<tr>
+  <td>endIf</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
   <td>clickAndWait</td>
   <td>css=#pbb button[title="Next"]</td>
   <td></td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>storeTitle</td>
   <td>currentWizardTitle</td>
   <td></td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>storeExpression</td>
   <td>javascript{(currentWizardTitle == "Update Expense Report: Credit Card Transactions" || currentWizardTitle == "Update Expense Report: Credit Card Expenses") ? "true" : "false"}</td>
   <td>hasCreditLinesStep</td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>//Credit Card Transactions</td>
   <td></td>
   <td></td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>if</td>
   <td>TARGET_STEP == "Credit Card Transactions" &amp;&amp; currentWizardTitle == "Update Expense Report: Credit Card Transactions"</td>
   <td></td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>storeExpression</td>
   <td>javascript{'REACHED'}</td>
   <td>NAVIGATION_STATUS</td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>storeExpression</td>
   <td>${currentWizardTitle}</td>
   <td>WizardTitle</td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>exitTest</td>
   <td></td>
   <td></td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>endIf</td>
   <td></td>
   <td></td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>//Skip Credit Card Expenses</td>
   <td></td>
   <td></td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>if</td>
   <td>(TARGET_STEP == "Cash and Other Expenses" || TARGET_STEP == "Expense Allocations") &amp;&amp; currentWizardTitle == "Update Expense Report: Credit Card Transactions"</td>
   <td></td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>clickAndWait</td>
   <td>css=#pbb button[title="Next"]</td>
   <td></td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>storeTitle</td>
   <td>currentWizardTitle</td>
   <td></td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>endIf</td>
   <td></td>
   <td></td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>if</td>
   <td>(TARGET_STEP == "Cash and Other Expenses" || TARGET_STEP == "Expense Allocations") &amp;&amp; currentWizardTitle == "Update Expense Report: Credit Card Expenses"</td>
   <td></td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>clickAndWait</td>
   <td>css=#pbb button[title="Next"]</td>
   <td></td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>storeTitle</td>
   <td>currentWizardTitle</td>
   <td></td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>endIf</td>
   <td></td>
   <td></td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>//Cash and Other Expenses</td>
   <td></td>
   <td></td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>if</td>
   <td>TARGET_STEP == "Cash and Other Expenses" &amp;&amp; currentWizardTitle == "Update Expense Report: Cash and Other Expenses"</td>
   <td></td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>storeExpression</td>
   <td>javascript{'REACHED'}</td>
   <td>NAVIGATION_STATUS</td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>storeExpression</td>
   <td>${currentWizardTitle}</td>
   <td>WizardTitle</td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>exitTest</td>
   <td></td>
   <td></td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>endIf</td>
   <td></td>
   <td></td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>//Expense Allocations</td>
   <td></td>
   <td></td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>if</td>
   <td>TARGET_STEP == "Expense Allocations" &amp;&amp; currentWizardTitle == "Update Expense Report: Cash and Other Expenses"</td>
   <td></td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>clickAndWait</td>
   <td>css=#pbb button[title="Next"]</td>
   <td></td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>storeTitle</td>
   <td>currentWizardTitle</td>
   <td></td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>endIf</td>
   <td></td>
   <td></td>
+</tr>
+<tr>
+  <td>storeElementPresent</td>
+  <td>xpath=//*[normalize-space(text())='This expense report contains no receipt information.']</td>
+  <td>reportHasNoLines</td>
+</tr>
+<tr>
+  <td>storeExpression</td>
+  <td>javascript{TARGET_STEP == "Expense Allocations" &amp;&amp; reportHasNoLines &amp;&amp; currentWizardTitle == "Update Expense Report: Cash and Other Expenses"}</td>
+  <td>reportNeedsGeneral</td>
+</tr>
+<tr>
+  <td>if</td>
+  <td>String(reportNeedsGeneral) == "true" &amp;&amp; currentWizardTitle != "Update Expense Report: General Information"</td>
   <td></td>
-</tr><tr>
+</tr>
+<tr>
+  <td>clickAndWait</td>
+  <td>css=#pbb button[title="Back"]</td>
+  <td></td>
+</tr>
+<tr>
+  <td>storeTitle</td>
+  <td>currentWizardTitle</td>
+  <td></td>
+</tr>
+<tr>
+  <td>endIf</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>if</td>
+  <td>String(reportNeedsGeneral) == "true" &amp;&amp; currentWizardTitle != "Update Expense Report: General Information"</td>
+  <td></td>
+</tr>
+<tr>
+  <td>clickAndWait</td>
+  <td>css=#pbb button[title="Back"]</td>
+  <td></td>
+</tr>
+<tr>
+  <td>storeTitle</td>
+  <td>currentWizardTitle</td>
+  <td></td>
+</tr>
+<tr>
+  <td>endIf</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>if</td>
+  <td>String(reportNeedsGeneral) == "true" &amp;&amp; currentWizardTitle != "Update Expense Report: General Information"</td>
+  <td></td>
+</tr>
+<tr>
+  <td>clickAndWait</td>
+  <td>css=#pbb button[title="Back"]</td>
+  <td></td>
+</tr>
+<tr>
+  <td>storeTitle</td>
+  <td>currentWizardTitle</td>
+  <td></td>
+</tr>
+<tr>
+  <td>endIf</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>if</td>
+  <td>String(reportNeedsGeneral) == "true"</td>
+  <td></td>
+</tr>
+<tr>
+  <td>waitForTitle</td>
+  <td>Update Expense Report: General Information</td>
+  <td></td>
+</tr>
+<tr>
+  <td>assertTitle</td>
+  <td>Update Expense Report: General Information</td>
+  <td></td>
+</tr>
+<tr>
+  <td>endIf</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>if</td>
+  <td>String(reportNeedsGeneral) == "true"</td>
+  <td></td>
+</tr>
+<tr>
+  <td>storeExpression</td>
+  <td>javascript{'NO_LINES'}</td>
+  <td>NAVIGATION_STATUS</td>
+</tr>
+<tr>
+  <td>storeTitle</td>
+  <td>WizardTitle</td>
+  <td></td>
+</tr>
+<tr>
+  <td>exitTest</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td>endIf</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
   <td>if</td>
   <td>TARGET_STEP == "Expense Allocations" &amp;&amp; currentWizardTitle == "Update Expense Report: Expense Allocations"</td>
   <td></td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>storeExpression</td>
   <td>javascript{'REACHED'}</td>
   <td>NAVIGATION_STATUS</td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>elseIf</td>
   <td>(TARGET_STEP == "Credit Card Transactions" &amp;&amp; (currentWizardTitle == "Update Expense Report: Credit Card Expenses" || currentWizardTitle == "Update Expense Report: Cash and Other Expenses")) || (TARGET_STEP == "Expense Allocations" &amp;&amp; (currentWizardTitle == "Update Expense Report: Review" || currentWizardTitle == "Expense Report: Review"))</td>
   <td></td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>storeExpression</td>
   <td>javascript{'TARGET_UNAVAILABLE'}</td>
   <td>NAVIGATION_STATUS</td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>else</td>
   <td></td>
   <td></td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>storeExpression</td>
   <td>javascript{'UNEXPECTED_STEP'}</td>
   <td>NAVIGATION_STATUS</td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>endIf</td>
   <td></td>
   <td></td>
-  <td></td>
-</tr><tr>
+</tr>
+<tr>
   <td>storeExpression</td>
   <td>${currentWizardTitle}</td>
   <td>WizardTitle</td>
-  <td></td>
 </tr>
 </tbody></table></body></html>
