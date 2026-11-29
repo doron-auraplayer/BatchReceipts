@@ -107,7 +107,7 @@
   <td></td>
   <td></td>
 </tr><tr>
-  <td>//Original popup detection and No-dismissal behavior.</td>
+  <td>//Original popup detection and capture, then No-dismissal behavior.</td>
   <td></td>
   <td></td>
   <td></td>
@@ -120,6 +120,11 @@
   <td>if</td>
   <td>errorPopupExists</td>
   <td></td>
+  <td></td>
+</tr><tr>
+  <td>storeText</td>
+  <td>id=orapopupcontent</td>
+  <td>CashLineErrorMessage</td>
   <td></td>
 </tr><tr>
   <td>clickAndWait</td>
@@ -147,9 +152,44 @@
   <td></td>
   <td></td>
 </tr><tr>
+  <td>if</td>
+  <td>!CashLineErrorMessage || CashLineErrorMessage.trim().length == 0</td>
+  <td></td>
+  <td></td>
+</tr><tr>
   <td>storeText</td>
   <td>//table[@id="FwkErrorBeanId"]</td>
   <td>CashLineErrorMessage</td>
+  <td></td>
+</tr><tr>
+  <td>endIf</td>
+  <td></td>
+  <td></td>
+  <td></td>
+</tr><tr>
+  <td>//Targeted EBS validation: capture the explicit exchange-rate error even when a generic popup text was already stored.</td>
+  <td></td>
+  <td></td>
+  <td></td>
+</tr><tr>
+  <td>storeElementPresent</td>
+  <td>xpath=(//tr[@id="ExchRate__xc_" or @id="IPL_ExchangeRate__xc_"]/following-sibling::tr[1]//span[contains(concat(" ", normalize-space(@class), " "), " x31 ") and normalize-space(.) != ""] | //table[@id="FwkErrorBeanId"]//div[a[contains(@href, "StringExchangeRate")] and normalize-space(.) != ""])[1]</td>
+  <td>ExchangeRateErrorExists</td>
+  <td></td>
+</tr><tr>
+  <td>if</td>
+  <td>ExchangeRateErrorExists</td>
+  <td></td>
+  <td></td>
+</tr><tr>
+  <td>storeText</td>
+  <td>xpath=(//tr[@id="ExchRate__xc_" or @id="IPL_ExchangeRate__xc_"]/following-sibling::tr[1]//span[contains(concat(" ", normalize-space(@class), " "), " x31 ") and normalize-space(.) != ""] | //table[@id="FwkErrorBeanId"]//div[a[contains(@href, "StringExchangeRate")] and normalize-space(.) != ""])[1]</td>
+  <td>CashLineErrorMessage</td>
+  <td></td>
+</tr><tr>
+  <td>endIf</td>
+  <td></td>
+  <td></td>
   <td></td>
 </tr><tr>
   <td>endIf</td>

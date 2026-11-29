@@ -35,6 +35,16 @@
       ],
       "outputs": [
         {
+          "name": "CASH_RECEIPTS_PROCESSED",
+          "visible": true,
+          "inTable": false
+        },
+        {
+          "name": "sessionId",
+          "visible": true,
+          "inTable": false
+        },
+        {
           "name": "reportNumber",
           "visible": false,
           "inTable": false
@@ -312,6 +322,16 @@
       "inputs": [],
       "outputs": [
         {
+          "name": "CASH_RECEIPTS_PROCESSED",
+          "visible": true,
+          "inTable": false
+        },
+        {
+          "name": "sessionId",
+          "visible": true,
+          "inTable": false
+        },
+        {
           "name": "currentReceiptId",
           "visible": false,
           "inTable": false
@@ -531,7 +551,7 @@
       "nickname": "Save Line And Return",
       "keepAlive": true,
       "throwError": false,
-      "ignoreError": false,
+      "ignoreError": true,
       "isJavaScript": false,
       "isCustom": false,
       "invalid": false,
@@ -542,6 +562,18 @@
           "name": "ContinueWithWarnings",
           "paramValue": "\"true\"",
           "valueType": "staticText"
+        },
+        {
+          "visible": true,
+          "isJavaScript": false,
+          "name": "CashLineWarningMessage",
+          "paramValue": "javascript{\"\"}"
+        },
+        {
+          "visible": true,
+          "isJavaScript": false,
+          "name": "CashLineErrorMessage",
+          "paramValue": "javascript{\"\"}"
         }
       ],
       "outputs": [
@@ -552,20 +584,8 @@
           "inTable": false
         },
         {
-          "name": "CashLineWarningMessage",
-          "label": "CashLineWarningMessage",
-          "visible": false,
-          "inTable": false
-        },
-        {
           "name": "CashLineErrorMessageExists",
           "label": "CashLineErrorMessageExists",
-          "visible": false,
-          "inTable": false
-        },
-        {
-          "name": "CashLineErrorMessage",
-          "label": "CashLineErrorMessage",
           "visible": false,
           "inTable": false
         },
@@ -588,6 +608,18 @@
           "inTable": false
         },
         {
+          "name": "CashLineWarningMessage_2",
+          "label": "CashLineWarningMessage",
+          "visible": false,
+          "inTable": false
+        },
+        {
+          "name": "CashLineErrorMessage_2",
+          "label": "CashLineErrorMessage",
+          "visible": false,
+          "inTable": false
+        },
+        {
           "name": "Error",
           "label": "Error",
           "visible": true,
@@ -608,44 +640,69 @@
       ]
     },
     {
-      "type": "Condition",
-      "name": "IFSERVICE",
-      "nickname": "Condition",
-      "command": "ReceiptBatch_SaveLineAndReturnError.length == 0",
+      "type": "JavaScript",
+      "name": "JavaScript",
+      "nickname": "Evaluate Cash Line Save",
+      "command": "var cashLineErrorMessage = String(Services.getResponseValue(ReceiptBatch_SaveLineAndReturnResponse, \"CashLineErrorMessage\") || \"\").trim();\nvar cashLineErrorMessageExists = Services.getResponseValue(ReceiptBatch_SaveLineAndReturnResponse, \"CashLineErrorMessageExists\");\nvar cashLineErrorPopupExists = Services.getResponseValue(ReceiptBatch_SaveLineAndReturnResponse, \"errorPopupExists\");\nvar cashLineGenericError = String(Services.getResponseValue(ReceiptBatch_SaveLineAndReturnResponse, \"Error\") || \"\").trim();\nvar cashLineErrorFlag = String(cashLineErrorMessageExists).trim().toLowerCase() === \"true\" || String(cashLineErrorPopupExists).trim().toLowerCase() === \"true\";\n// One status path: cash-specific EBS message first, then the generic service Error, then the EBS fallback.\nvar cashLineMessage = cashLineErrorMessage || cashLineGenericError || (cashLineErrorFlag ? \"EBS could not save the expense line.\" : \"\");\nvar lineStatus = cashLineMessage !== \"\" ? \"LINE_FAILED\" : \"LINE_CREATED\";\nvar lineErrorMessage = cashLineMessage.split(String.fromCharCode(39)).join(String.fromCharCode(39, 39));\n",
       "keepAlive": false,
       "throwError": false,
       "ignoreError": false,
       "isJavaScript": false,
       "isCustom": false,
       "invalid": false,
-      "inputs": [
+      "inputs": [],
+      "outputs": [
         {
-          "visible": false,
-          "isJavaScript": false,
-          "paramValue": "IF"
+          "name": "CASH_RECEIPTS_PROCESSED",
+          "visible": true,
+          "inTable": false
         },
         {
-          "visible": false,
-          "isJavaScript": false,
-          "paramValue": "equals"
+          "name": "sessionId",
+          "visible": true,
+          "inTable": false
         },
         {
+          "name": "cashLineErrorMessage",
           "visible": false,
-          "isJavaScript": true,
-          "paramValue": "ReceiptBatch_SaveLineAndReturnError.length"
+          "inTable": false
         },
         {
+          "name": "cashLineErrorMessageExists",
           "visible": false,
-          "isJavaScript": true,
-          "paramValue": "0"
+          "inTable": false
         },
         {
+          "name": "cashLineErrorPopupExists",
           "visible": false,
-          "isJavaScript": false,
-          "paramValue": "false"
+          "inTable": false
+        },
+        {
+          "name": "cashLineGenericError",
+          "visible": false,
+          "inTable": false
+        },
+        {
+          "name": "cashLineErrorFlag",
+          "visible": false,
+          "inTable": false
+        },
+        {
+          "name": "cashLineMessage",
+          "visible": false,
+          "inTable": false
+        },
+        {
+          "name": "lineStatus",
+          "visible": false,
+          "inTable": false
+        },
+        {
+          "name": "lineErrorMessage",
+          "visible": false,
+          "inTable": false
         }
-      ],
-      "outputs": []
+      ]
     },
     {
       "type": "Service",
@@ -669,109 +726,15 @@
           "visible": false,
           "isJavaScript": true,
           "name": "STATUS",
-          "paramValue": "\"LINE_CREATED\"",
-          "valueType": "staticText"
-        },
-        {
-          "visible": false,
-          "isJavaScript": true,
-          "name": "ERROR_MESSAGE",
-          "paramValue": "\"\"",
-          "valueType": "staticText"
-        }
-      ],
-      "outputs": [
-        {
-          "name": "Error",
-          "label": "Error",
-          "visible": true,
-          "inTable": false
-        },
-        {
-          "name": "PopupMessages",
-          "label": "PopupMessages",
-          "visible": false,
-          "inTable": false
-        },
-        {
-          "name": "StatusBarMessages",
-          "label": "StatusBarMessages",
-          "visible": false,
-          "inTable": false
-        }
-      ]
-    },
-    {
-      "type": "Condition",
-      "name": "ELSE",
-      "nickname": "Condition",
-      "command": "",
-      "keepAlive": false,
-      "throwError": false,
-      "ignoreError": false,
-      "isJavaScript": false,
-      "isCustom": false,
-      "invalid": false,
-      "inputs": [
-        {
-          "visible": false,
-          "isJavaScript": false,
-          "paramValue": "ELSE"
-        },
-        {
-          "visible": false,
-          "isJavaScript": false,
-          "paramValue": "equals"
-        },
-        {
-          "visible": false,
-          "isJavaScript": false,
-          "paramValue": "false"
-        },
-        {
-          "visible": false,
-          "isJavaScript": false,
-          "paramValue": "false"
-        },
-        {
-          "visible": false,
-          "isJavaScript": false,
-          "paramValue": "false"
-        }
-      ],
-      "outputs": []
-    },
-    {
-      "type": "Service",
-      "name": "ReceiptBatch_update_receipt_status",
-      "nickname": "ReceiptBatch_update_receipt_status",
-      "keepAlive": false,
-      "throwError": false,
-      "ignoreError": true,
-      "isJavaScript": false,
-      "isCustom": false,
-      "invalid": false,
-      "inputs": [
-        {
-          "visible": false,
-          "isJavaScript": true,
-          "name": "RECEIPT_ID",
-          "paramValue": "currentReceiptId",
+          "paramValue": "lineStatus",
           "valueType": "javaScript"
         },
         {
           "visible": false,
           "isJavaScript": true,
-          "name": "STATUS",
-          "paramValue": "\"LINE_FAILED\"",
-          "valueType": "staticText"
-        },
-        {
-          "visible": false,
-          "isJavaScript": true,
           "name": "ERROR_MESSAGE",
-          "paramValue": "return PROCESS.ReceiptBatch_SaveLineAndReturn.output[\"CashLineErrorMessage\"];",
-          "valueType": "selectValue"
+          "paramValue": "lineErrorMessage",
+          "valueType": "javaScript"
         }
       ],
       "outputs": [
@@ -794,46 +757,6 @@
           "inTable": false
         }
       ]
-    },
-    {
-      "type": "Condition",
-      "name": "END IF",
-      "nickname": "Condition",
-      "command": "",
-      "keepAlive": false,
-      "throwError": false,
-      "ignoreError": false,
-      "isJavaScript": false,
-      "isCustom": false,
-      "invalid": false,
-      "inputs": [
-        {
-          "visible": false,
-          "isJavaScript": false,
-          "paramValue": "END IF"
-        },
-        {
-          "visible": false,
-          "isJavaScript": false,
-          "paramValue": "equals"
-        },
-        {
-          "visible": false,
-          "isJavaScript": false,
-          "paramValue": "false"
-        },
-        {
-          "visible": false,
-          "isJavaScript": false,
-          "paramValue": "false"
-        },
-        {
-          "visible": false,
-          "isJavaScript": false,
-          "paramValue": "false"
-        }
-      ],
-      "outputs": []
     },
     {
       "type": "Condition",
@@ -1155,7 +1078,7 @@
     },
     {
       "type": "JavaScript",
-      "name": "SubWorkflowOutput",
+      "name": "JavaScript",
       "nickname": "Outputs",
       "command": "ServiceManager.setOutput(\"CASH_RECEIPTS_PROCESSED\", receiptIdsCount);\nServiceManager.setOutput(\"sessionId\", ServiceManager.sessionId);",
       "keepAlive": false,
