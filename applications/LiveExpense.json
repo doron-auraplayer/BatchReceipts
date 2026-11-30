@@ -1,5 +1,5 @@
 {
-  "name": "LiveExpense_AI",
+  "name": "LiveExpense",
   "serviceNames": [
     "EBS_TakeSnapshot",
     "iExpense_login",
@@ -407,7 +407,7 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.Login.page.js",
+      "javascript": "@inject:LiveExpense.Login.page.js",
       "shouldSkip": false,
       "hasMenu": false,
       "inMenu": false,
@@ -463,7 +463,7 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.Responsibilities.page.js",
+      "javascript": "@inject:LiveExpense.Responsibilities.page.js",
       "shouldSkip": false,
       "hasMenu": true,
       "inMenu": true,
@@ -484,7 +484,7 @@
         "startIndex": 0
       },
       "actions": [],
-      "javascript": "@inject:LiveExpense_AI.Home.page.js",
+      "javascript": "@inject:LiveExpense.Home.page.js",
       "shouldSkip": false,
       "hasMenu": false,
       "inMenu": true,
@@ -778,7 +778,7 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.Reports.page.js",
+      "javascript": "@inject:LiveExpense.Reports.page.js",
       "shouldSkip": false,
       "hasMenu": true,
       "inMenu": true,
@@ -813,7 +813,7 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.Report_General_Create.page.js",
+      "javascript": "@inject:LiveExpense.Report_General_Create.page.js",
       "shouldSkip": false,
       "hasMenu": false,
       "inMenu": true,
@@ -1004,8 +1004,8 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.Update_Reports.page.js",
-      "css": "@inject:LiveExpense_AI.Update_Reports.page.css",
+      "javascript": "@inject:LiveExpense.Update_Reports.page.js",
+      "css": "@inject:LiveExpense.Update_Reports.page.css",
       "shouldSkip": false,
       "hasMenu": true,
       "inMenu": true,
@@ -1454,7 +1454,7 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.Report_General.page.js",
+      "javascript": "@inject:LiveExpense.Report_General.page.js",
       "shouldSkip": false,
       "hasMenu": true,
       "inMenu": false,
@@ -1835,7 +1835,7 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.Credit_Transactions.page.js",
+      "javascript": "@inject:LiveExpense.Credit_Transactions.page.js",
       "shouldSkip": false,
       "hasMenu": true,
       "inMenu": false,
@@ -2062,7 +2062,7 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.Credit_Lines.page.js",
+      "javascript": "@inject:LiveExpense.Credit_Lines.page.js",
       "shouldSkip": false,
       "hasMenu": true,
       "inMenu": false,
@@ -2533,7 +2533,7 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.Cash_Lines.page.js",
+      "javascript": "@inject:LiveExpense.Cash_Lines.page.js",
       "shouldSkip": false,
       "hasMenu": true,
       "inMenu": false,
@@ -3438,7 +3438,7 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.LineDetails.page.js",
+      "javascript": "@inject:LiveExpense.LineDetails.page.js",
       "shouldSkip": false,
       "hasMenu": true,
       "inMenu": false,
@@ -4070,7 +4070,7 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.LineDetailsMileage.page.js",
+      "javascript": "@inject:LiveExpense.LineDetailsMileage.page.js",
       "shouldSkip": false,
       "hasMenu": true,
       "inMenu": false,
@@ -4455,7 +4455,7 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.LineDetailsPerDiem.page.js",
+      "javascript": "@inject:LiveExpense.LineDetailsPerDiem.page.js",
       "shouldSkip": false,
       "hasMenu": true,
       "inMenu": false,
@@ -4732,7 +4732,7 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.LocationSearch.page.js",
+      "javascript": "@inject:LiveExpense.LocationSearch.page.js",
       "shouldSkip": false,
       "hasMenu": true,
       "inMenu": false,
@@ -5102,7 +5102,7 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.ExpenseAllocations.page.js",
+      "javascript": "@inject:LiveExpense.ExpenseAllocations.page.js",
       "shouldSkip": false,
       "hasMenu": true,
       "inMenu": false,
@@ -5252,7 +5252,7 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.ExpenseGroupAllocations.page.js",
+      "javascript": "@inject:LiveExpense.ExpenseGroupAllocations.page.js",
       "shouldSkip": false,
       "hasMenu": true,
       "inMenu": false,
@@ -5607,7 +5607,7 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.AllocationProjectSearch.page.js",
+      "javascript": "@inject:LiveExpense.AllocationProjectSearch.page.js",
       "shouldSkip": false,
       "hasMenu": true,
       "inMenu": false,
@@ -5944,7 +5944,7 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.AllocationTaskSearch.page.js",
+      "javascript": "@inject:LiveExpense.AllocationTaskSearch.page.js",
       "shouldSkip": false,
       "hasMenu": true,
       "inMenu": false,
@@ -6285,7 +6285,7 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.Review.page.js",
+      "javascript": "@inject:LiveExpense.Review.page.js",
       "shouldSkip": false,
       "hasMenu": true,
       "inMenu": false,
@@ -6606,7 +6606,7 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.Report_Display_General_Details.page.js",
+      "javascript": "@inject:LiveExpense.Report_Display_General_Details.page.js",
       "shouldSkip": false,
       "hasMenu": true,
       "inMenu": false,
@@ -6825,7 +6825,7 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.Report_Display_Cash_Lines_details.page.js",
+      "javascript": "@inject:LiveExpense.Report_Display_Cash_Lines_details.page.js",
       "shouldSkip": false,
       "hasMenu": true,
       "inMenu": false,
@@ -7026,7 +7026,7 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.Report_Display_Credit_Lines_details.page.js",
+      "javascript": "@inject:LiveExpense.Report_Display_Credit_Lines_details.page.js",
       "shouldSkip": false,
       "hasMenu": true,
       "inMenu": false,
@@ -7240,7 +7240,7 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.Report_Display_Mileage_Lines_details.page.js",
+      "javascript": "@inject:LiveExpense.Report_Display_Mileage_Lines_details.page.js",
       "shouldSkip": false,
       "hasMenu": true,
       "inMenu": false,
@@ -7472,7 +7472,7 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.Report_Display_PerDiem_Lines_details.page.js",
+      "javascript": "@inject:LiveExpense.Report_Display_PerDiem_Lines_details.page.js",
       "shouldSkip": false,
       "hasMenu": true,
       "inMenu": false,
@@ -7727,7 +7727,7 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.Report_Display_Allocations_details.page.js",
+      "javascript": "@inject:LiveExpense.Report_Display_Allocations_details.page.js",
       "shouldSkip": false,
       "hasMenu": true,
       "inMenu": false,
@@ -7952,7 +7952,7 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.Report_display_PerDiem_Line.page.js",
+      "javascript": "@inject:LiveExpense.Report_display_PerDiem_Line.page.js",
       "shouldSkip": false,
       "hasMenu": true,
       "inMenu": false,
@@ -8312,7 +8312,7 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.Report_display_Mileage_line.page.js",
+      "javascript": "@inject:LiveExpense.Report_display_Mileage_line.page.js",
       "shouldSkip": false,
       "hasMenu": true,
       "inMenu": false,
@@ -8839,7 +8839,7 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.Report_display_Cash_Line.page.js",
+      "javascript": "@inject:LiveExpense.Report_display_Cash_Line.page.js",
       "shouldSkip": false,
       "hasMenu": true,
       "inMenu": false,
@@ -8972,7 +8972,7 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.Attendees.page.js",
+      "javascript": "@inject:LiveExpense.Attendees.page.js",
       "shouldSkip": false,
       "hasMenu": true,
       "inMenu": false,
@@ -9220,7 +9220,7 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.EmployeeSearch.page.js",
+      "javascript": "@inject:LiveExpense.EmployeeSearch.page.js",
       "shouldSkip": false,
       "hasMenu": true,
       "inMenu": false,
@@ -9351,7 +9351,7 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.Guests.page.js",
+      "javascript": "@inject:LiveExpense.Guests.page.js",
       "shouldSkip": false,
       "hasMenu": true,
       "inMenu": false,
@@ -9465,7 +9465,7 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.NewGuest.page.js",
+      "javascript": "@inject:LiveExpense.NewGuest.page.js",
       "shouldSkip": false,
       "hasMenu": true,
       "inMenu": false,
@@ -9762,7 +9762,7 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.ApproverSearch.page.js",
+      "javascript": "@inject:LiveExpense.ApproverSearch.page.js",
       "shouldSkip": false,
       "hasMenu": true,
       "inMenu": false,
@@ -9915,7 +9915,7 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.ExpenseLineAttachments.page.js",
+      "javascript": "@inject:LiveExpense.ExpenseLineAttachments.page.js",
       "shouldSkip": false,
       "hasMenu": true,
       "inMenu": false,
@@ -10112,7 +10112,7 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.ExpenseLineAddAttachment.page.js",
+      "javascript": "@inject:LiveExpense.ExpenseLineAddAttachment.page.js",
       "shouldSkip": false,
       "hasMenu": true,
       "inMenu": false,
@@ -10383,7 +10383,7 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.ItemizationLines.page.js",
+      "javascript": "@inject:LiveExpense.ItemizationLines.page.js",
       "shouldSkip": false,
       "hasMenu": true,
       "inMenu": false,
@@ -10904,7 +10904,7 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.ItemizedLine.page.js",
+      "javascript": "@inject:LiveExpense.ItemizedLine.page.js",
       "shouldSkip": false,
       "hasMenu": true,
       "inMenu": false,
@@ -11166,7 +11166,7 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.DisplayItemizedLine.page.js",
+      "javascript": "@inject:LiveExpense.DisplayItemizedLine.page.js",
       "shouldSkip": false,
       "hasMenu": true,
       "inMenu": false,
@@ -11412,8 +11412,8 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.ReceiptsAttachments.page.js",
-      "css": "@inject:LiveExpense_AI.ReceiptsAttachments.page.css",
+      "javascript": "@inject:LiveExpense.ReceiptsAttachments.page.js",
+      "css": "@inject:LiveExpense.ReceiptsAttachments.page.css",
       "shouldSkip": false,
       "hasMenu": true,
       "inMenu": true,
@@ -12694,8 +12694,8 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.ReceiptDetails.page.js",
-      "css": "@inject:LiveExpense_AI.ReceiptDetails.page.css",
+      "javascript": "@inject:LiveExpense.ReceiptDetails.page.js",
+      "css": "@inject:LiveExpense.ReceiptDetails.page.css",
       "shouldSkip": false,
       "hasMenu": false,
       "inMenu": false,
@@ -13070,8 +13070,8 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.Credit_Matching.page.js",
-      "css": "@inject:LiveExpense_AI.Credit_Matching.page.css",
+      "javascript": "@inject:LiveExpense.Credit_Matching.page.js",
+      "css": "@inject:LiveExpense.Credit_Matching.page.css",
       "shouldSkip": false,
       "hasMenu": false,
       "inMenu": false,
@@ -13239,7 +13239,7 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.ScannedReceiptsSelection.page.js",
+      "javascript": "@inject:LiveExpense.ScannedReceiptsSelection.page.js",
       "css": "",
       "shouldSkip": false,
       "hasMenu": false,
@@ -13427,8 +13427,8 @@
           }
         }
       ],
-      "javascript": "@inject:LiveExpense_AI.ReceiptLineSelection.page.js",
-      "css": "@inject:LiveExpense_AI.ReceiptLineSelection.page.css",
+      "javascript": "@inject:LiveExpense.ReceiptLineSelection.page.js",
+      "css": "@inject:LiveExpense.ReceiptLineSelection.page.css",
       "shouldSkip": false,
       "hasMenu": false,
       "inMenu": false,
@@ -13449,7 +13449,7 @@
         "startIndex": 0
       },
       "actions": [],
-      "javascript": "@inject:LiveExpense_AI.ReportMessages.page.js",
+      "javascript": "@inject:LiveExpense.ReportMessages.page.js",
       "shouldSkip": false,
       "hasMenu": false,
       "inMenu": false,
@@ -13457,8 +13457,8 @@
     }
   ],
   "loginPage": "Login.html",
-  "javascript": "@inject:LiveExpense_AI.common.js",
-  "css": "@inject:LiveExpense_AI.common.css",
+  "javascript": "@inject:LiveExpense.common.js",
+  "css": "@inject:LiveExpense.common.css",
   "offlineSupport": {
     "services": [
       {
