@@ -1729,25 +1729,6 @@
         {
           "event": {
             "type": "buttonClick",
-            "element": "Cancel",
-            "elementId": "Cancel",
-            "attributes": [
-              "top",
-              "33",
-              "false",
-              "true"
-            ]
-          },
-          "action": {
-            "type": "callFunction",
-            "attribute": {
-              "main": "OnCancel"
-            }
-          }
-        },
-        {
-          "event": {
-            "type": "buttonClick",
             "element": "Back",
             "elementId": "Back",
             "attributes": [
@@ -1761,6 +1742,25 @@
             "type": "callFunction",
             "attribute": {
               "main": "onBack"
+            }
+          }
+        },
+        {
+          "event": {
+            "type": "buttonClick",
+            "element": "Cancel",
+            "elementId": "Cancel",
+            "attributes": [
+              "top",
+              "33",
+              "false",
+              "true"
+            ]
+          },
+          "action": {
+            "type": "callFunction",
+            "attribute": {
+              "main": "OnCancel"
             }
           }
         },
@@ -2301,25 +2301,6 @@
         {
           "event": {
             "type": "buttonClick",
-            "element": "Cancel",
-            "elementId": "Cancel",
-            "attributes": [
-              "bottom",
-              "25",
-              "false",
-              "true"
-            ]
-          },
-          "action": {
-            "type": "callFunction",
-            "attribute": {
-              "main": "OnCancel"
-            }
-          }
-        },
-        {
-          "event": {
-            "type": "buttonClick",
             "element": "Back",
             "elementId": "Back",
             "attributes": [
@@ -2333,6 +2314,25 @@
             "type": "callFunction",
             "attribute": {
               "main": "onBack"
+            }
+          }
+        },
+        {
+          "event": {
+            "type": "buttonClick",
+            "element": "Cancel",
+            "elementId": "Cancel",
+            "attributes": [
+              "bottom",
+              "25",
+              "false",
+              "true"
+            ]
+          },
+          "action": {
+            "type": "callFunction",
+            "attribute": {
+              "main": "OnCancel"
             }
           }
         },
@@ -6198,25 +6198,6 @@
         {
           "event": {
             "type": "buttonClick",
-            "element": "Cancel",
-            "elementId": "Cancel",
-            "attributes": [
-              "bottom",
-              "25",
-              "false",
-              "true"
-            ]
-          },
-          "action": {
-            "type": "callFunction",
-            "attribute": {
-              "main": "OnCancel"
-            }
-          }
-        },
-        {
-          "event": {
-            "type": "buttonClick",
             "element": "Back",
             "elementId": "Back",
             "attributes": [
@@ -6230,6 +6211,25 @@
             "type": "callFunction",
             "attribute": {
               "main": "GoBack"
+            }
+          }
+        },
+        {
+          "event": {
+            "type": "buttonClick",
+            "element": "Cancel",
+            "elementId": "Cancel",
+            "attributes": [
+              "bottom",
+              "25",
+              "false",
+              "true"
+            ]
+          },
+          "action": {
+            "type": "callFunction",
+            "attribute": {
+              "main": "OnCancel"
             }
           }
         },
@@ -13373,7 +13373,7 @@
           },
           {
             "dataTypeInfo": {
-              "entries": "{\"name\":\"Preview\";\"icon\":\"fa-eye\";\"color\":\"#000000\" }",
+              "entries": "{\"name\":\"Preview\";\"icon\":\"fa-eye\";\"color\":\"#000000\" },,,{\"name\":\"Delete\";\"icon\":\"fa-trash-o\";\"color\":\"#000000\" }",
               "type": "ACTIONS"
             },
             "isSortable": false,

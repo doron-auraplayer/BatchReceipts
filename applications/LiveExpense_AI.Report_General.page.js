@@ -107,7 +107,7 @@ showHideFields();
 } else {
 // New report or duplicate
 // setTimeout(function(){Spinner.start()},0);
-if (Storage.get("newAiReport") === "true") {
+if (isBatchReceiptsEnabled() && Storage.get("newAiReport") === "true") {
 $("#Next").text("Create Report");
 }
 if (duplicateMode) {
@@ -129,9 +129,12 @@ showHideFields();
 function doNext() {
 Storage.clear("isErrorMessage");
 if (!updateMode) {
-if (Storage.get("newAiReport") === "true") {
+if (isBatchReceiptsEnabled() && Storage.get("newAiReport") === "true") {
 createAiReceiptBatchLines();
 }else {
+if (Storage.get("newAiReport") !== "false") {
+    Storage.set("newAiReport", "false");
+}
 Storage.set("ExpTemplate", Storage.get("TemplateList"));
 Services.call("iExpense_create", iExpense_create_onSuccess, displayReportServiceError("Failed to create report"));
 }

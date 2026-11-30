@@ -22,12 +22,12 @@ function updateReport (rowId) {
         if (!reportNumber) { return; }
         var number = normalizeReportNumber(reportNumber);
         var summary = findReportSummary(number);
-        if (summary && Number(summary.FAILED_LINES) > 0 &&
+        if (isBatchReceiptsEnabled() && summary && Number(summary.FAILED_LINES) > 0 &&
                 Storage.get(reportManualEditKey(number)) === 'true') {
             allowReportManualEdit(number);
             return;
         }
-        if (summary && Number(summary.CREATED_LINES) > 0 && !Number(summary.FAILED_LINES) &&
+        if (isBatchReceiptsEnabled() && summary && Number(summary.CREATED_LINES) > 0 && !Number(summary.FAILED_LINES) &&
                 receiptRows.length > 0 && receiptRows.every(function (row) {
             return row && normalizeReportNumber(row.RECEIPTBATCH_STATUS) === 'LINE_CREATED';
         })) {
@@ -323,8 +323,15 @@ function isReportPending(reportNumber, summary) {
 function isProcessingReportNumber(reportNumber) {
     var number = normalizeReportNumber(reportNumber);
     var summary = findReportSummary(number);
-    return isReportPending(number, summary) || Boolean(summary &&
-        Number(summary.FAILED_LINES) > 0 && Storage.get(reportManualEditKey(number)) !== 'true');
+
+    if (isReportPending(number, summary)) {
+        return true;
+    }
+
+    var hasFailedLines = Boolean(summary && Number(summary.FAILED_LINES) > 0);
+    var isManualEdit = Storage.get(reportManualEditKey(number)) === 'true';
+
+    return isBatchReceiptsEnabled() && hasFailedLines && !isManualEdit;
 }
 
 function scheduleReportProgressRefresh(delay) {
@@ -408,6 +415,7 @@ function refreshReportProgress() {
 }
 
 function startFailedReportRetry(reportNumber) {
+    if (!isBatchReceiptsEnabled()) { return; }
     var number = normalizeReportNumber(reportNumber);
     var summary = findReportSummary(number);
     var user = Storage.get('LoggedInUsername');
@@ -538,6 +546,7 @@ function openReceiptReportStep(rowId, number, targetStep, page, onReached) {
 }
 
 function allowReportManualEdit(reportNumber) {
+    if (!isBatchReceiptsEnabled()) { return; }
     var number = normalizeReportNumber(reportNumber);
     var summary = findReportSummary(number);
     if (!summary || isReportPending(number, summary) || !(Number(summary.FAILED_LINES) > 0)) { return; }
@@ -622,7 +631,7 @@ function withIdleReportRow(rowId, action) {
     var number = getActionReportNumber(rowId);
     if (isProcessingReportNumber(number)) { return; }
     var summary = findReportSummary(number);
-    if (!summary) {
+    if (!summary || !isBatchReceiptsEnabled()) {
         action([]);
         return;
     }

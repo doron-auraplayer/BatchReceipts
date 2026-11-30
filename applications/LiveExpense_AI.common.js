@@ -518,6 +518,10 @@ function resolveServiceName (serviceName) {
 }
 
 
+function isBatchReceiptsEnabled() {
+    return String(Storage.get('EnableBatchReceipts')) === 'true';
+}
+
 /***** TAB: I18n *****/
 //<script type="text/javascript" src="res/api18n/api18n.js"></script>
 
@@ -4004,6 +4008,10 @@ function matchAndLoad() {
 }
 
 
+app.isSPA = true;
+app.loginPage = 'Login.html';
+app.isSPA = true;
+app.loginPage = 'Login.html';
 app.isSPA = true;
 app.loginPage = 'Login.html';
 app.isSPA = true;

@@ -2441,3 +2441,29 @@ function previewReceiptLineFromInline(receipt) {
 }
 
 
+function Delete(rowIndex) {
+  var row = getReceiptLineInlineRowByIndex(rowIndex);
+  Storage.set('receipt_ID', receiptLineText(row.RECEIPT_ID));
+  window.parent.Popup.okCancel(
+    'Remove Attachment',
+    'Are you sure you want to remove this attachment?',
+
+    function () {
+      Services.call(
+        'ReceiptBatch_delete_receipt',
+        function () {
+          Storage.set('receipt_ID', '');
+          window.parent.refreshCashFailedLinesPanel(true);
+        },
+        function () {
+          Storage.set('receipt_ID', '');
+          window.parent.Popup.ok('Remove Attachment', 'Failed to remove attachment');
+        }
+      );
+    },
+
+    function () {
+      Storage.set('receipt_ID', '');
+    }
+  );
+}

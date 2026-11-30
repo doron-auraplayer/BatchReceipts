@@ -1,3 +1,8 @@
+function isCashLinesBatchReceiptsEnabled() {
+    if (typeof isBatchReceiptsEnabled !== 'function') { return false; }
+    try { return isBatchReceiptsEnabled(); } catch (error) { return false; }
+}
+
 store("isCreditLine", false);   // so LineDetails.html page will know where we came from
 var addButtonSelector = '#table_add_button';
 var removeButtonSelector = '[id*=ap_remove_]';
@@ -44,7 +49,7 @@ function updateScannedReceiptsSelectionVisibility() {
     var category = Storage.get("ExpensesTableCashCategory") || "Receipt-Based";
     var aiEnabled = Storage.get("EnableAIToScanReceipt") === "true";
 
-    if (aiEnabled && category === "Receipt-Based" && Storage.get('ReportCreationType') === 'RECEIPT' &&
+    if (isCashLinesBatchReceiptsEnabled() && aiEnabled && category === "Receipt-Based" && Storage.get('ReportCreationType') === 'RECEIPT' &&
         Storage.get('ReportCreationTypeNumber') &&
         Storage.get('ReportCreationTypeNumber') === Storage.get('ReportNumber')) {
         $("#Scanned_Receipts_Selection").show().removeAttr("disabled");
@@ -568,6 +573,7 @@ function onScanReceipt() {
 }
 
 function onScanned_Receipts_Selection() {
+    if (!isCashLinesBatchReceiptsEnabled()) { return; }
     invalidateCashFailedLinesHandoff();
     Storage.set('ReceiptLineSelectionMode', 'CASH');
     Storage.set('ReceiptLineSelectionReturnPage', 'Cash_Lines.html');
@@ -994,6 +1000,7 @@ function cashFailedLinesAttachFallbackButton(host) {
 }
 
 function mountCashFailedLinesSection(rows) {
+    if (!isCashLinesBatchReceiptsEnabled()) { return false; }
     var state = getCashFailedLinesHostState();
     var container = cashFailedLinesGetTableContainer();
 
@@ -1046,6 +1053,7 @@ function mountCashFailedLinesSection(rows) {
 }
 
 function ensureCashFailedLinesSectionMounted() {
+    if (!isCashLinesBatchReceiptsEnabled()) { return false; }
     var state = getCashFailedLinesHostState();
 
     if (!state || !state.rows.length || !isReceiptBasedCashCategory() ||
@@ -1060,6 +1068,7 @@ function ensureCashFailedLinesSectionMounted() {
 }
 
 function cashFailedLinesRequestIsCurrent(token) {
+    if (!isCashLinesBatchReceiptsEnabled()) { return false; }
     var state = getCashFailedLinesHostState();
     var context = getCashFailedLinesReportContext();
 
@@ -1074,6 +1083,7 @@ function cashFailedLinesRequestIsCurrent(token) {
 }
 
 function refreshCashFailedLinesPanel(force) {
+    if (!isCashLinesBatchReceiptsEnabled()) { clearCashFailedLinesSection(); return; }
     var context = getCashFailedLinesReportContext();
     var state = getCashFailedLinesHostState();
 
